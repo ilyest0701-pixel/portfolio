@@ -33,3 +33,16 @@ html[lang=en] .project-card[open] .project-toggle::after{content:"Close project"
 .is-revealed{animation:appear .55s both;animation-delay:var(--reveal-delay,0ms)}
 @media(max-width:46rem){.project-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.blueprint-scan,.is-revealed,.project-card[open] .project-detail{animation:none}.project-card{transition:none}.project-card:hover{transform:none}}
+
+.resume{position:relative;overflow:hidden}
+.resume-head{position:relative;isolation:isolate}
+.resume-head::before{content:"";position:absolute;inset:-2rem -2rem 0;z-index:-1;background:radial-gradient(ellipse at 68% 30%,#83c85b59,transparent 58%);pointer-events:none;animation:resume-glow 4.5s ease-in-out infinite alternate}
+.resume-head h1{animation:resume-enter .78s cubic-bezier(.15,.68,.28,1) both}
+.resume-head .role{animation:resume-enter .72s .13s ease-out both}
+.resume-section.cv-visible{animation:resume-enter .72s cubic-bezier(.15,.68,.28,1) both}
+.resume-progress{position:fixed;inset:0 0 auto;z-index:5;height:4px;pointer-events:none}
+.resume-progress div{height:100%;width:100%;background:var(--green);transform-origin:left;transform:scaleX(0)}
+@keyframes resume-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes resume-glow{from{transform:translateX(-22%);opacity:.48}to{transform:translateX(10%);opacity:.92}}
+@media(prefers-reduced-motion:reduce){.resume-head h1,.resume-head .role,.resume-head::before,.resume-section.cv-visible{animation:none}}
+@media print{.resume-progress,.resume-head::before{display:none}.resume-head h1,.resume-head .role,.resume-section.cv-visible{animation:none}}

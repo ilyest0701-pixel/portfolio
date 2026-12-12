@@ -33,3 +33,25 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     observer.observe(element);
   });
 }
+
+const resumeProgress = document.querySelector(".resume-progress div");
+if (resumeProgress) {
+  function updateResumeProgress() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const fraction = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    resumeProgress.style.transform = "scaleX(" + fraction + ")";
+  }
+  window.addEventListener("scroll", updateResumeProgress, { passive: true });
+  window.addEventListener("resize", updateResumeProgress);
+  updateResumeProgress();
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const resumeObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("cv-visible");
+        resumeObserver.unobserve(entry.target);
+      }
+    });
+    document.querySelectorAll(".resume-section").forEach(section => resumeObserver.observe(section));
+  }
+}
