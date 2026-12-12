@@ -55,3 +55,18 @@ if (resumeProgress) {
     document.querySelectorAll(".resume-section").forEach(section => resumeObserver.observe(section));
   }
 }
+
+const copyEmail = document.querySelector("#copy-email");
+if (copyEmail && navigator.clipboard?.writeText) {
+  copyEmail.hidden = false;
+  copyEmail.addEventListener("click", async () => {
+    const feedback = document.querySelector("#copy-feedback");
+    const isEnglish = document.documentElement.lang === "en";
+    try {
+      await navigator.clipboard.writeText(document.querySelector(".contact-email").textContent);
+      feedback.textContent = isEnglish ? "Email address copied." : "Adresse copiée.";
+    } catch {
+      feedback.textContent = isEnglish ? "Select the address above to copy it." : "Sélectionne l’adresse ci-dessus pour la copier.";
+    }
+  });
+}

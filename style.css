@@ -46,3 +46,14 @@ html[lang=en] .project-card[open] .project-toggle::after{content:"Close project"
 @keyframes resume-glow{from{transform:translateX(-22%);opacity:.48}to{transform:translateX(10%);opacity:.92}}
 @media(prefers-reduced-motion:reduce){.resume-head h1,.resume-head .role,.resume-head::before,.resume-section.cv-visible{animation:none}}
 @media print{.resume-progress,.resume-head::before{display:none}.resume-head h1,.resume-head .role,.resume-section.cv-visible{animation:none}}
+
+.skills-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.skills-grid article{transition:border-color .2s,background .2s}
+.skills-grid article:hover{border-color:#86a763;background:#20332f}
+.contact-card{width:min(100%,38rem);border:1px solid var(--line);border-radius:.7rem;padding:1.15rem;background:var(--panel)}
+.contact:target .contact-card{border-color:#86a763}
+.contact-email{display:inline-block;font-size:clamp(1rem,3vw,1.35rem);font-weight:700;color:var(--green);overflow-wrap:anywhere}
+.contact-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-top:.85rem}
+.contact-actions [hidden]{display:none}
+.copy-feedback{margin:0;color:var(--green)}
+.copy-feedback:not(:empty){margin-top:.6rem}
