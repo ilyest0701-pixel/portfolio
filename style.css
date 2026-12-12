@@ -57,3 +57,51 @@ html[lang=en] .project-card[open] .project-toggle::after{content:"Close project"
 .contact-actions [hidden]{display:none}
 .copy-feedback{margin:0;color:var(--green)}
 .copy-feedback:not(:empty){margin-top:.6rem}
+
+@media screen {
+  :root { --bg:#142126; --panel:#1b2b30; --ink:#f7f2e7; --muted:#c0cbc9; --line:#415357; --green:#ffad73 }
+  body { background:var(--bg) }
+  .top { background:#142126 }
+  .header { min-height:4.6rem }
+  .hero { grid-template-columns:1.04fr 1fr; gap:clamp(2rem,5vw,5rem); padding-block:clamp(2.4rem,5vw,4.7rem) }
+  .hero h1 { font-family:Georgia,serif; font-weight:normal; letter-spacing:-.08em; font-size:clamp(4.5rem,8vw,8.6rem); margin-block:1.2rem }
+  .hero h1 em { color:#ffb786; font-weight:normal }
+  .status,.project-category,.plate-head,.plate small { font:600 .75rem/1.5 Consolas,monospace; letter-spacing:.075em }
+  .status { margin:0 }
+  .lead { max-width:32rem }
+  .role { font-size:clamp(1.25rem,2.4vw,2rem); margin-bottom:.8rem }
+  .brand-mark { width:2.1rem; height:2.1rem; display:grid; place-items:center; background:#ffad73; color:#1e2d31; border-radius:50%; font:bold italic 1.1rem Georgia,serif }
+  .plate { margin:0; border-radius:4px; background-color:#e7e8d9; color:#203e40; background-image:linear-gradient(#708b791c 1px,transparent 1px),linear-gradient(90deg,#708b791c 1px,transparent 1px); background-size:20px 20px; overflow:hidden; transform:rotate(-.6deg); box-shadow:0 12px 25px #0e161933 }
+  .plate-head,.plate figcaption { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.85rem 1.25rem }
+  .plate-head { border-bottom:1px solid #849b9166; text-transform:uppercase }
+  .plate svg { display:block; height:clamp(12.5rem,20vw,18rem); width:100%; margin:.7rem 0 }
+  .plate figcaption { background:#f4f2e4; border-top:1px solid #849b9180 }
+  .plate small,.plate strong { display:block }
+  .plate strong { font-family:Georgia,serif; font-size:1.4rem; font-weight:normal }
+  .motion { color:#203e40; background:transparent; border:1px solid #849b91; border-radius:2rem; padding:.45rem .8rem; cursor:pointer }
+  .button { border-radius:4px }
+  .actions { gap:.6rem }
+  .actions a:last-child { padding-inline:.55rem; border:0; text-decoration:underline; text-underline-offset:.35rem }
+  h2 { font:normal clamp(2.15rem,4vw,3.8rem)/1.07 Georgia,serif; letter-spacing:-.06em }
+  .project-card { background:#1b2b30; border-radius:4px; overflow:hidden }
+  .project-card:hover,.project-card[open],.contact:target .contact-card { border-color:#c99572 }
+  .sketch { display:block; align-self:stretch; margin:-1.35rem -1.35rem .4rem; color:#a0bfbb; background-color:#233a40; background-image:radial-gradient(#94b1ac4a .8px,transparent 1.1px); background-size:13px 13px; border-bottom:1px solid var(--line) }
+  .sketch svg { width:100%; height:7.6rem; padding:.6rem }
+  .sketch .copper { stroke:#ffb47d; stroke-width:2.8 }
+  .year-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; padding-block:1.5rem }
+  .year-grid article { border-left:2px solid #ffad73; padding-left:1rem }
+  .skills-grid article { border-radius:4px }
+  .skills-grid article:hover { background:#22343a; border-color:#9caca8 }
+  .resume-head::before { background:radial-gradient(ellipse at 68% 30%,#c77d4350,transparent 58%) }
+  @media(max-width:46rem) {
+    .hero,.year-grid { grid-template-columns:1fr }
+    .hero { gap:2rem }
+    .year-grid { gap:1rem }
+    .header nav { gap:.85rem; flex-wrap:wrap }
+  }
+  @media(max-width:33rem) {
+    .header { min-height:0 }
+    .plate svg { height:11rem }
+    .header nav a { font-size:.84rem }
+  }
+}
