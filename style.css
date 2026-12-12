@@ -6,3 +6,30 @@
 @media(max-width:33rem){.wrap{width:calc(100% - 2rem)}.header{flex-wrap:wrap;gap:.25rem;padding-block:.55rem}.header nav{width:100%;order:3;gap:1.1rem}.hero h1{font-size:clamp(3.2rem,16vw,5rem)}.resume{margin-block:1rem}.foot{gap:.35rem}}
 @media(prefers-reduced-motion:reduce){.rings{animation:none}}
 @media print{:root{color-scheme:light;--ink:#111;--muted:#333;--line:#aaa;--green:#263d19}body,.resume{background:white}.top,.foot,.print,.skip{display:none}.wrap{width:100%}.resume{border:0;margin:0;padding:0}.resume h1{font-size:2.6rem}.resume h2{font-size:1.35rem}.resume h3{font-size:1rem}.resume-section{padding-block:.5rem}.resume-section article{break-inside:avoid;margin-top:.4rem}.resume-head{margin-bottom:.65rem}p{margin-bottom:.25rem}}
+
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.6rem;align-items:start}
+.project-card{border:1px solid var(--line);border-radius:.85rem;background:linear-gradient(145deg,#20332f,var(--panel));transition:border-color .22s,transform .22s,box-shadow .22s}
+.project-card:hover,.project-card[open]{border-color:#86a763;box-shadow:0 12px 30px #040b0a50}
+.project-card:hover{transform:translateY(-3px)}
+.project-card summary{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;padding:1.35rem;cursor:pointer;list-style:none;border-radius:inherit}
+.project-card summary::-webkit-details-marker{display:none}
+.project-card summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.project-category{color:var(--green);font-size:.875rem}
+.project-card strong{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.13}
+.project-intro{color:var(--muted)}
+.project-toggle{font-size:.9rem;font-weight:650;margin-top:.25rem;color:var(--green)}
+.project-toggle::before{content:"+";display:inline-block;width:1.3rem}
+.project-card[open] .project-toggle::before{content:"−"}
+.project-card[open] .project-toggle span{display:none}
+.project-card[open] .project-toggle::after{content:"Replier le projet"}
+html[lang=en] .project-card[open] .project-toggle::after{content:"Close project"}
+.project-detail{margin:0 1.35rem;padding:1rem 0 1.35rem;border-top:1px solid var(--line)}
+.project-card[open] .project-detail{animation:appear .32s ease both}
+.project-jump{color:var(--bg);border:1px solid var(--green);background:var(--green)}
+.hero .primary{background:transparent;color:var(--ink);border-color:var(--line)}
+.blueprint-scan{position:absolute;inset:0;background:linear-gradient(155deg,transparent 38%,#b1fd8922 48%,#b1fd8952 50%,transparent 55%);transform:translateY(-100%);animation:scan 8s ease-in-out infinite;pointer-events:none}
+@keyframes scan{0%,12%{transform:translateY(-100%)}65%,100%{transform:translateY(100%)}}
+@keyframes appear{from{opacity:0;transform:translateY(.55rem)}to{opacity:1;transform:none}}
+.is-revealed{animation:appear .55s both;animation-delay:var(--reveal-delay,0ms)}
+@media(max-width:46rem){.project-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.blueprint-scan,.is-revealed,.project-card[open] .project-detail{animation:none}.project-card{transition:none}.project-card:hover{transform:none}}

@@ -16,3 +16,20 @@ for (const button of buttons) {
   });
 }
 document.querySelector("#print")?.addEventListener("click", () => window.print());
+
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".band, .section > h2, .project-card, .contact").forEach((element) => {
+    if (element.matches(".project-card")) {
+      const index = Array.prototype.indexOf.call(element.parentElement.children, element);
+      element.style.setProperty("--reveal-delay", (index * 75) + "ms");
+    }
+    observer.observe(element);
+  });
+}
