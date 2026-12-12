@@ -115,10 +115,15 @@ html[lang=en] .project-card[open] .project-toggle::after{content:"Close project"
 .lift-figure small { font-family:Consolas,monospace; color:var(--muted) }
 .lift-control { border:1px solid #879a97; border-radius:2rem; background:transparent; color:var(--ink); padding:.3rem .8rem; cursor:pointer }
 .lift-control[aria-pressed=true] { color:var(--bg); background:var(--green); border-color:var(--green) }
-.lift-platform { transition:transform 1.15s ease-in-out }
-.lift-figure.is-raised .lift-platform { transform:translateY(-46px) }
+.lift-platform,.lift-cable,.lift-drum { transition:transform 2.4s ease-in-out; transform-origin:0 0 }
+.lift-figure.is-raised .lift-platform { transform:translateX(145px) }
+.lift-figure.is-raised .lift-cable { transform:scaleX(.3028846) }
+.lift-figure.is-raised .lift-drum { transform:rotate(-692.32deg) }
+.lift-key { display:flex; flex-wrap:wrap; gap:.3rem 1rem; padding:0 .9rem .7rem; color:#d5e0dc; font-size:.78rem }
+.lift-key > span::before { content:""; display:inline-block; width:1rem; margin-right:.4rem; border-top:2px solid #ffb57d; vertical-align:middle }
+.lift-key > span+span::before { border-color:#9fbcb7 }
 .cad-selection { margin:0; font-size:clamp(1.25rem,2vw,1.55rem) }
 .cad-pair { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:1rem }
 .study-intro { max-width:76ch; font-size:1.1rem; margin-top:1.2rem }
 @media(max-width:46rem) { .lift-feature,.cad-pair { grid-template-columns:1fr } }
-@media(prefers-reduced-motion:reduce) { .lift-platform { transition:none } }
+@media(prefers-reduced-motion:reduce) { .lift-platform,.lift-cable,.lift-drum { transition:none } }
