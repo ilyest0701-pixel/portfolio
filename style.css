@@ -105,3 +105,20 @@ html[lang=en] .project-card[open] .project-toggle::after{content:"Close project"
     .header nav a { font-size:.84rem }
   }
 }
+
+.lift-feature { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:clamp(1.5rem,4vw,3.8rem); margin-block:1.6rem 2.4rem; border:1px solid var(--line); padding:clamp(1rem,3vw,2.4rem); border-radius:4px; background:var(--panel) }
+.lift-copy h3 { font:normal clamp(1.9rem,3.4vw,3rem)/1.07 Georgia,serif; margin:.6rem 0 1rem }
+.lift-copy p:last-child { margin-bottom:0 }
+.lift-figure { margin:0; border:1px solid var(--line); background-color:#20363c; background-image:radial-gradient(#94b1ac44 .9px,transparent 1px); background-size:12px 12px }
+.lift-figure svg { width:100%; display:block }
+.lift-figure figcaption { display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.7rem 1rem; border-top:1px solid var(--line); background:var(--panel) }
+.lift-figure small { font-family:Consolas,monospace; color:var(--muted) }
+.lift-control { border:1px solid #879a97; border-radius:2rem; background:transparent; color:var(--ink); padding:.3rem .8rem; cursor:pointer }
+.lift-control[aria-pressed=true] { color:var(--bg); background:var(--green); border-color:var(--green) }
+.lift-platform { transition:transform 1.15s ease-in-out }
+.lift-figure.is-raised .lift-platform { transform:translateY(-46px) }
+.cad-selection { margin:0; font-size:clamp(1.25rem,2vw,1.55rem) }
+.cad-pair { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:1rem }
+.study-intro { max-width:76ch; font-size:1.1rem; margin-top:1.2rem }
+@media(max-width:46rem) { .lift-feature,.cad-pair { grid-template-columns:1fr } }
+@media(prefers-reduced-motion:reduce) { .lift-platform { transition:none } }

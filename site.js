@@ -116,3 +116,12 @@ if (motion) {
   document.addEventListener('visibilitychange', updateMotion);
   updateMotion();
 }
+
+const liftControl = document.querySelector('.lift-control');
+if (liftControl) {
+  liftControl.hidden = false;
+  liftControl.addEventListener('click', () => {
+    const raised = liftControl.closest('figure').classList.toggle('is-raised');
+    liftControl.setAttribute('aria-pressed', String(raised));
+  });
+}
