@@ -107,6 +107,25 @@ function liftRenderer(figure) {
   const trolley = figure.querySelector('.trolley');
   const rope = figure.querySelector('.rope');
   const reel = figure.querySelector('.reel');
+  const scene = figure.querySelector('.lift-scene');
+  const zoom = figure.querySelector('.zoom');
+  const whole = scene.getAttribute('viewBox');
+  const bearings = figure.querySelectorAll('.bearing');
+  let position = 0;
+  let enlarged = false;
+  function followCarriage() {
+    // The camera tracks the rail, keeping both drum and platform in frame at the ends.
+    const x = Math.max(0, Math.min(440, 142 + position * Math.cos(35*Math.PI/180) - 158));
+    const y = Math.max(-50, Math.min(249, 318 - position * Math.sin(35*Math.PI/180) - 77));
+    scene.setAttribute('viewBox', enlarged ? [x,y,320,218.1053].join(' ') : whole);
+  }
+  zoom.hidden = false;
+  zoom.addEventListener('click', () => {
+    enlarged = !enlarged;
+    figure.classList.toggle('enlarged', enlarged);
+    zoom.setAttribute('aria-pressed', String(enlarged));
+    followCarriage();
+  });
   const views = figure.querySelectorAll('[data-view]');
   for (const view of views) {
     view.addEventListener('click', () => {
@@ -117,6 +136,12 @@ function liftRenderer(figure) {
   return percent => {
     // All three motions use a single displacement in the rail's local coordinates.
     const travel = 530 * percent / 100;
+    position = travel;
+    if (enlarged) followCarriage();
+    for (const bearing of bearings) {
+      const sign = bearing.classList.contains('upper') ? 1 : -1;
+      bearing.setAttribute('transform', 'rotate(' + (sign * travel / 5.3 * 180 / Math.PI) + ')');
+    }
     trolley.setAttribute('transform', 'translate(' + travel + ' 0)');
     rope.setAttribute('d', 'M' + travel + ' -19H581');
     reel.setAttribute('transform', 'rotate(' + (travel / 19 * 180 / Math.PI) + ')');

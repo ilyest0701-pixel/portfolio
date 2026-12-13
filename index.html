@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20color%3D%22%23ffae72%22%20viewBox%3D%220%200%2042%2042%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%2310242a%22%2F%3E%3Cpath%20d%3D%22M4%2020a17%2017%200%201%201%205%2013%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M1%2022h7M21%200v8M21%2034v8M34%2021h8%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.35%22%2F%3E%3Cpath%20d%3D%22M12%2014h4v14h-4zM18%2014h13v3.7h-4.6V28h-3.8V17.7H18z%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fsvg%3E">
-  <link rel="stylesheet" href="./style.css?v=8">
-  <script defer src="./site.js?v=8"></script>
+  <link rel="stylesheet" href="./style.css?v=9">
+  <script defer src="./site.js?v=9"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
@@ -149,7 +149,7 @@
         <p><span lang="fr">À chaque revue de projet, nous présentons nos avancées et justifions nos choix, du mode de traction à la largeur du plateau.</span><span lang="en">At regular design reviews, we present our progress and explain our decisions, from the drive system to the width of the platform.</span></p>
         <details class="design-notes">
           <summary><span lang="fr">Pourquoi un plateau de 40 cm ?</span><span lang="en">Why a 40 cm platform?</span></summary>
-          <p><span lang="fr">Le plateau mesure 80 cm de long sur 40 cm de large. En comptant le rail et ses supports, il reste environ 48 cm de passage dans un escalier d’un mètre de large. Le passage de deux rails à un seul et le choix d’un moteur fixe ont permis de réduire l’encombrement et la masse à déplacer.</span><span lang="en">The platform measures 80 by 40 cm. Allowing for the rail and its supports, about 48 cm remain clear on a one-metre-wide staircase. Moving from twin rails to one and using a stationary motor reduced the space required and the moving mass.</span></p>
+          <p><span lang="fr">Le plateau mesure 80 cm de long sur 40 cm de large. En comptant le rail et ses supports, il reste environ 48 cm de passage dans un escalier d’un mètre de large. Nous avons écarté le système à deux rails et crémaillère pour limiter l’encombrement. Le moteur fixe réduit aussi la masse à déplacer.</span><span lang="en">The platform measures 80 by 40 cm. Allowing for the rail and its supports, about 48 cm remain clear on a one-metre-wide staircase. We ruled out a twin-rail rack-and-pinion system to save space. A stationary motor also reduces moving mass.</span></p>
         </details>
       </div>
       <figure class="lift" data-mechanism="lift">
@@ -158,7 +158,8 @@
             <button type="button" aria-pressed="true" data-view="assembly"><span lang="fr">Ensemble</span><span lang="en">Assembly</span></button>
             <button type="button" aria-pressed="false" data-view="kinematic"><span lang="fr">Cinématique</span><span lang="en">Kinematics</span></button>
           </div>
-          <svg viewBox="0 0 760 478" aria-hidden="true" class="lift-scene">
+          <button type="button" class="zoom" hidden aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6M10 7v6"/></svg><span lang="fr">Zoom</span><span lang="en">Zoom</span></button>
+          <svg viewBox="0 -50 760 518" aria-hidden="true" class="lift-scene">
   <defs>
     <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#f8ffff" stop-opacity=".46"/><stop offset=".46" stop-color="#b3e1df" stop-opacity=".1"/><stop offset="1" stop-color="#84cfcc" stop-opacity=".35"/></linearGradient>
     <linearGradient id="landing" x2="0" y2="1"><stop stop-color="#bdcdc8"/><stop offset="1" stop-color="#dce4da"/></linearGradient>
@@ -168,14 +169,14 @@
   <g class="assembly">
     <path d="M47 410h139l48 21H95zM592 105.5h92l48 21h-92z" fill="#fdfcf4" stroke="#9aafa9"/>
     <path d="M95 431h139L669 126.5h63v13h-55L233 445H95z" fill="url(#landing)" stroke="#8ba29c"/>
-    <g transform="translate(162.0 344.0)"><path d="M0 0v62m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v58" stroke="#91aaa4" stroke-width="1.5"/></g>
-<g transform="translate(224.0 300.6)"><path d="M0 0v62m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v58" stroke="#91aaa4" stroke-width="1.5"/></g>
-<g transform="translate(286.0 257.2)"><path d="M0 0v62m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v58" stroke="#91aaa4" stroke-width="1.5"/></g>
-<g transform="translate(348.0 213.8)"><path d="M0 0v62m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v58" stroke="#91aaa4" stroke-width="1.5"/></g>
-<g transform="translate(410.0 170.4)"><path d="M0 0v62m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v58" stroke="#91aaa4" stroke-width="1.5"/></g>
-<g transform="translate(472.0 127.0)"><path d="M0 0v62m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v58" stroke="#91aaa4" stroke-width="1.5"/></g>
-<g transform="translate(534.0 83.6)"><path d="M0 0v62m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v58" stroke="#91aaa4" stroke-width="1.5"/></g>
-<g transform="translate(596.0 40.2)"><path d="M0 0v62m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v58" stroke="#91aaa4" stroke-width="1.5"/></g>
+    <g transform="translate(162.0 302.0)"><path d="M0 0v104m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v100" stroke="#91aaa4" stroke-width="1.5"/></g>
+<g transform="translate(224.0 258.6)"><path d="M0 0v104m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v100" stroke="#91aaa4" stroke-width="1.5"/></g>
+<g transform="translate(286.0 215.2)"><path d="M0 0v104m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v100" stroke="#91aaa4" stroke-width="1.5"/></g>
+<g transform="translate(348.0 171.8)"><path d="M0 0v104m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v100" stroke="#91aaa4" stroke-width="1.5"/></g>
+<g transform="translate(410.0 128.4)"><path d="M0 0v104m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v100" stroke="#91aaa4" stroke-width="1.5"/></g>
+<g transform="translate(472.0 85.0)"><path d="M0 0v104m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v100" stroke="#91aaa4" stroke-width="1.5"/></g>
+<g transform="translate(534.0 41.6)"><path d="M0 0v104m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v100" stroke="#91aaa4" stroke-width="1.5"/></g>
+<g transform="translate(596.0 -1.8)"><path d="M0 0v104m-8 0H8" stroke="#344f54" stroke-width="6"/><path d="M2 2v100" stroke="#91aaa4" stroke-width="1.5"/></g>
     <g transform="translate(186 410.0)"><path d="M0 0v-20.3l48 21v20.3Z" fill="#8ca7a4" stroke="#738e8c"/><path d="M0-20.3h29l48 21H48z" fill="#fffcf2" stroke="#a3b8b2"/><path d="M0-19l48 21" stroke="#fef9eb"/></g>
 <g transform="translate(215 389.7)"><path d="M0 0v-20.3l48 21v20.3Z" fill="#8ca7a4" stroke="#738e8c"/><path d="M0-20.3h29l48 21H48z" fill="#fffcf2" stroke="#a3b8b2"/><path d="M0-19l48 21" stroke="#fef9eb"/></g>
 <g transform="translate(244 369.4)"><path d="M0 0v-20.3l48 21v20.3Z" fill="#8ca7a4" stroke="#738e8c"/><path d="M0-20.3h29l48 21H48z" fill="#fffcf2" stroke="#a3b8b2"/><path d="M0-19l48 21" stroke="#fef9eb"/></g>
@@ -192,8 +193,8 @@
 <g transform="translate(563 146.1)"><path d="M0 0v-20.3l48 21v20.3Z" fill="#8ca7a4" stroke="#738e8c"/><path d="M0-20.3h29l48 21H48z" fill="#fffcf2" stroke="#a3b8b2"/><path d="M0-19l48 21" stroke="#fef9eb"/></g>
 <g transform="translate(592 125.8)"><path d="M0 0v-20.3l48 21v20.3Z" fill="#8ca7a4" stroke="#738e8c"/><path d="M0-20.3h29l48 21H48z" fill="#fffcf2" stroke="#a3b8b2"/><path d="M0-19l48 21" stroke="#fef9eb"/></g>
     <path d="M235 431L670 127" stroke="#77948f" stroke-width="2"/>
-    <path d="M598 96V39l20-10h28v69l-17 8z" fill="#3c595d" stroke="#16383e" stroke-width="2"/>
-    <path d="M629 48h16v50l-16 8z" fill="#183640"/>
+    <g transform="translate(0 -42)"><path d="M598 138V39l20-10h28v111l-17 8z" fill="#3c595d" stroke="#16383e" stroke-width="2"/>
+    <path d="M629 48h16v92l-16 8z" fill="#183640"/>
     <path d="M617 25h34q9 9 2 22h-36z" fill="#55787b" stroke="#234447" stroke-width="2"/>
     <path d="M630 27v18" stroke="#2b4649" stroke-width="2"/>
 <path d="M634 27v18" stroke="#2b4649" stroke-width="2"/>
@@ -201,24 +202,25 @@
 <path d="M642 27v18" stroke="#2b4649" stroke-width="2"/>
 <path d="M646 27v18" stroke="#2b4649" stroke-width="2"/>
 <path d="M650 27v18" stroke="#2b4649" stroke-width="2"/>
-    <g fill="none" stroke="#6b8c88" stroke-width="1.5"><path d="M621 19L610 8H237M463 336h174v38" stroke-dasharray="4 4"/><path d="M114 363H35V243m381 71h133l43-40"/></g>
-    <g class="legend-type"><text x="238" y="30"><tspan class="fr">Moteur fixe + tambour</tspan><tspan class="en">Fixed motor + drum</tspan></text>
-      <text x="46" y="260"><tspan class="fr">Monorail</tspan><tspan class="en">Monorail</tspan></text><text x="46" y="282"><tspan class="fr">5,11 m</tspan><tspan class="en">5.11 m</tspan></text>
-      <text x="493" y="364"><tspan class="fr">Pente de 35°</tspan><tspan class="en">35° incline</tspan></text></g>
+    </g><g class="static-labels"><g fill="none" stroke="#6b8c88" stroke-width="1.5"><path d="M621 -23L610 -34H237M463 336h174v38" stroke-dasharray="4 4"/><path d="M114 321H35V180m381 71h133l43-40"/></g>
+    <g class="legend-type"><text x="238" y="-10"><tspan class="fr">Moteur fixe + tambour</tspan><tspan class="en">Fixed motor + drum</tspan></text>
+      <text x="46" y="200"><tspan class="fr">Monorail</tspan><tspan class="en">Monorail</tspan></text><text x="46" y="222"><tspan class="fr">5,11 m</tspan><tspan class="en">5.11 m</tspan></text>
+      <text x="493" y="364"><tspan class="fr">Pente de 35°</tspan><tspan class="en">35° incline</tspan></text></g></g>
   </g>
-  <g class="kinematic">
+  <g class="kinematic" transform="translate(0 -42)">
     <path d="M52 412H591M142 360H310M262 360a120 120 0 0 0-22-69" stroke="#61878a" stroke-dasharray="5 5" stroke-width="1.6" fill="none"/>
     <g stroke="#203e44" stroke-width="3" fill="none"><path d="M193 324v62m-25 0h50M539 82v60m-25 0h50M618 27v87m-24 0h48"/></g>
     <path d="M168 388h50v10h-50zm346-244h50v10h-50zm72-28h48v10h-48z" fill="url(#section-cut)"/>
     <path d="M618 27l58 3" stroke="#254348" stroke-width="2" stroke-dasharray="4 4"/><circle cx="690" cy="28" r="17" stroke="#254348" fill="none" stroke-width="2"/>
-    <g class="legend-type"><text x="682" y="35">M</text><text x="270" y="351">35°</text>
+    <g class="legend-type"><text x="682" y="35">M</text><text x="270" y="351" class="static-labels">35°</text>
+      <g class="static-labels">
       <text x="52" y="63">S₀  <tspan class="fr">Monorail fixe</tspan><tspan class="en">Fixed rail</tspan></text><text x="52" y="94" fill="#a2451c">S₁  <tspan class="fr">Tambour en rotation</tspan><tspan class="en">Rotating drum</tspan></text>
       <text x="52" y="125" fill="#006773">S₂  <tspan class="fr">Chariot en translation</tspan><tspan class="en">Sliding carriage</tspan></text>
-      <text x="631" y="78" fill="#a2451c">S₁</text><text x="97" y="392">S₀</text>
+      </g><text x="642" y="78" fill="#a2451c">S₁</text><text x="97" y="392">S₀</text>
     </g>
-    <path d="M443 261l110-77m-19 4 19-4-10 18" fill="none" stroke="#167481" stroke-width="3"/><text x="520" y="245" class="legend-type">x, v</text>
+    <path d="M459 307l110-77m-19 4 19-4-10 18" fill="none" stroke="#167481" stroke-width="3"/><text x="536" y="291" class="legend-type">x, v</text>
   </g>
-  <g transform="translate(142 360) rotate(-35)">
+  <g transform="translate(142 318) rotate(-35)">
     <path d="M-23 0H553" class="main-rail" stroke="#203e44" stroke-width="10"/>
     <path d="M-23 -2.5H553" stroke="#8caaaa" stroke-width="2" class="assembly"/>
     <g transform="translate(581 0)">
@@ -231,21 +233,21 @@
     <g class="trolley" transform="translate(66 0)">
       <g class="assembly">
         <path d="M-26-12H26V12H-26Z" fill="#24424b" stroke="#133139" stroke-width="2"/>
-        <g transform="translate(-18 -6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><circle r="2.6" fill="#304e56"/></g>
-<g transform="translate(-6 -6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><circle r="2.6" fill="#304e56"/></g>
-<g transform="translate(6 -6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><circle r="2.6" fill="#304e56"/></g>
-<g transform="translate(18 -6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><circle r="2.6" fill="#304e56"/></g>
-<g transform="translate(-18 6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><circle r="2.6" fill="#304e56"/></g>
-<g transform="translate(-6 6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><circle r="2.6" fill="#304e56"/></g>
-<g transform="translate(6 6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><circle r="2.6" fill="#304e56"/></g>
-<g transform="translate(18 6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><circle r="2.6" fill="#304e56"/></g>
+        <g transform="translate(-18 -6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><g class="bearing upper"><circle r="2.6" fill="#304e56"/><path d="M0 -1V-4" stroke="#ffdaac" stroke-width="1.5"/></g></g>
+<g transform="translate(-6 -6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><g class="bearing upper"><circle r="2.6" fill="#304e56"/><path d="M0 -1V-4" stroke="#ffdaac" stroke-width="1.5"/></g></g>
+<g transform="translate(6 -6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><g class="bearing upper"><circle r="2.6" fill="#304e56"/><path d="M0 -1V-4" stroke="#ffdaac" stroke-width="1.5"/></g></g>
+<g transform="translate(18 -6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><g class="bearing upper"><circle r="2.6" fill="#304e56"/><path d="M0 -1V-4" stroke="#ffdaac" stroke-width="1.5"/></g></g>
+<g transform="translate(-18 6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><g class="bearing lower"><circle r="2.6" fill="#304e56"/><path d="M0 -1V-4" stroke="#ffdaac" stroke-width="1.5"/></g></g>
+<g transform="translate(-6 6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><g class="bearing lower"><circle r="2.6" fill="#304e56"/><path d="M0 -1V-4" stroke="#ffdaac" stroke-width="1.5"/></g></g>
+<g transform="translate(6 6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><g class="bearing lower"><circle r="2.6" fill="#304e56"/><path d="M0 -1V-4" stroke="#ffdaac" stroke-width="1.5"/></g></g>
+<g transform="translate(18 6)"><circle r="5.3" fill="#a5bec0" stroke="#102d34"/><g class="bearing lower"><circle r="2.6" fill="#304e56"/><path d="M0 -1V-4" stroke="#ffdaac" stroke-width="1.5"/></g></g>
         <path d="M0-12v-7" stroke="#21404a" stroke-width="5"/><circle cy="-19" r="3.5" fill="#ef8e47" stroke="#4e392b"/>
       </g>
       <g class="kinematic"><rect x="-32" y="-13" width="64" height="26" stroke="#066b79" stroke-width="4" fill="none"/><path d="M0-13v-6" stroke="#066b79" stroke-width="4"/><circle cy="-19" r="4" fill="#a2451c"/></g>
       <g transform="rotate(35)">
         <g class="assembly">
-          <path d="M-5 0v45h10V0z" fill="#45676c" stroke="#1b373f" stroke-width="2"/>
-          <path d="M-48 38H42l22 10H-26Z" fill="#466366" stroke="#315052"/>
+          <path d="M-5 0v87h10V0z" fill="#45676c" stroke="#1b373f" stroke-width="2"/>
+          <g transform="translate(0 42)"><path d="M-48 38H42l22 10H-26Z" fill="#466366" stroke="#315052"/>
           <g transform="translate(1 -14) scale(.8)"><rect x="-59" y="-3" width="112" height="68" rx="3" fill="#ceefec" opacity=".62"/>
           <g transform="translate(-43 2) scale(.83)" stroke="#774332" stroke-width="1.25" stroke-linejoin="round">
     <g class="tail"><path d="M22 35C9 35 6 24 6 20Q-2 22 2 34Q7 45 21 43" fill="#c36b35"/><path d="M6 20Q-2 22 2 34L8 30Z" fill="#fff3db" stroke="none"/></g>
@@ -261,9 +263,9 @@
   </g>
           </g>
           <path d="M-48-17h90L64-7H-26zm0 0v55l22 10V-7M42-17v55l22 10V-7m-90 0h90v55h-90Z" fill="url(#glass)" stroke="#5d9296" stroke-width="1.7" stroke-linejoin="round"/>
-          <path d="M-48 38l22 10h90v6h-90l-22-10z" fill="#c6612e" stroke="#81391c"/><path d="M-26 48h90" stroke="#ffc088" stroke-width="2.5"/>
+          <path d="M-48 38l22 10h90v6h-90l-22-10z" fill="#c6612e" stroke="#81391c"/><path d="M-26 48h90" stroke="#ffc088" stroke-width="2.5"/></g>
         </g>
-        <g class="kinematic" stroke="#066b79" stroke-width="4"><path d="M0 0v46m-55 0H55" fill="none"/><text x="-29" y="-25" class="legend-type" stroke="none">P</text><text x="9" y="39" stroke="none" class="legend-type" fill="#066b79">S₂</text></g>
+        <g class="kinematic" stroke="#066b79" stroke-width="4"><path d="M0 0v88m-55 0H55" fill="none"/><text x="-29" y="-25" class="legend-type" stroke="none">P</text><text x="9" y="80" stroke="none" class="legend-type" fill="#066b79">S₂</text></g>
       </g>
     </g>
   </g>
