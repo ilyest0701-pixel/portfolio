@@ -1,127 +1,186 @@
-const buttons = document.querySelectorAll("button[data-lang]");
+const root = document.documentElement;
+const languageButtons = document.querySelectorAll('[data-lang]');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const localize = (fr, en) => root.lang === 'en' ? en : fr;
+
+function setPlayLabel(button) {
+  const running = button.classList.contains('playing');
+  button.setAttribute('aria-label', running ? localize('Mettre en pause', 'Pause') : localize('Lire l’animation', 'Play animation'));
+}
+
 function setLanguage(language) {
-  document.documentElement.lang = language;
-  for (const button of buttons) {
-    button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+  root.lang = language;
+  for (const button of languageButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === language));
   }
+  for (const button of document.querySelectorAll('[data-player]')) setPlayLabel(button);
+  const download = document.querySelector('[data-download]');
+  if (download) download.href = './Ilyes-Tair-CV-' + language.toUpperCase() + '.pdf';
+  document.querySelector('#copy-feedback')?.replaceChildren();
 }
 try {
-  if (localStorage.getItem("portfolio-language") === "en") setLanguage("en");
-} catch {}
-for (const button of buttons) {
-  button.addEventListener("click", () => {
-    const language = button.dataset.lang;
-    setLanguage(language);
-    try { localStorage.setItem("portfolio-language", language); } catch {}
-  });
-}
-document.querySelector("#print")?.addEventListener("click", () => window.print());
-
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("is-revealed");
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".band, .section > h2, .project-card, .contact").forEach((element) => {
-    if (element.matches(".project-card")) {
-      const index = Array.prototype.indexOf.call(element.parentElement.children, element);
-      element.style.setProperty("--reveal-delay", (index * 75) + "ms");
-    }
-    observer.observe(element);
+  if (localStorage.getItem('portfolio-language') === 'en') setLanguage('en');
+} catch { /* The switcher also works with storage disabled. */ }
+for (const button of languageButtons) {
+  button.addEventListener('click', () => {
+    setLanguage(button.dataset.lang);
+    try { localStorage.setItem('portfolio-language', root.lang); } catch {}
   });
 }
 
-const resumeProgress = document.querySelector(".resume-progress div");
-if (resumeProgress) {
-  function updateResumeProgress() {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const fraction = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-    resumeProgress.style.transform = "scaleX(" + fraction + ")";
+const menu = document.querySelector('.menu');
+const bar = document.querySelector('.bar');
+const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+menu.hidden = false;
+menu.addEventListener('click', () => {
+  menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+});
+document.addEventListener('click', event => {
+  if (!bar.contains(event.target) || event.target.closest('a')) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
   }
-  window.addEventListener("scroll", updateResumeProgress, { passive: true });
-  window.addEventListener("resize", updateResumeProgress);
-  updateResumeProgress();
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const resumeObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("cv-visible");
-        resumeObserver.unobserve(entry.target);
-      }
-    });
-    document.querySelectorAll(".resume-section").forEach(section => resumeObserver.observe(section));
-  }
-}
+});
+bar.addEventListener('focusout', event => {
+  if (!bar.contains(event.relatedTarget)) closeMenu();
+});
 
-const copyEmail = document.querySelector("#copy-email");
+const progress = document.querySelector('.reading');
+function updateProgress() {
+  const track = root.scrollHeight - window.innerHeight;
+  const fraction = track > 0 ? Math.max(0, Math.min(1, scrollY / track)) : 0;
+  progress.style.transform = 'scaleX(' + fraction + ')';
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
+document.querySelector('#print')?.addEventListener('click', () => window.print());
+const copyEmail = document.querySelector('#copy-email');
 if (copyEmail && navigator.clipboard?.writeText) {
   copyEmail.hidden = false;
-  copyEmail.addEventListener("click", async () => {
-    const feedback = document.querySelector("#copy-feedback");
-    const isEnglish = document.documentElement.lang === "en";
+  copyEmail.addEventListener('click', async () => {
+    const address = document.querySelector('.contact-email');
+    const feedback = document.querySelector('#copy-feedback');
     try {
-      await navigator.clipboard.writeText(document.querySelector(".contact-email").textContent);
-      feedback.textContent = isEnglish ? "Email address copied." : "Adresse copiée.";
+      await navigator.clipboard.writeText(address.textContent.trim());
+      feedback.textContent = localize('Adresse copiée.', 'Email address copied.');
     } catch {
-      feedback.textContent = isEnglish ? "Select the address above to copy it." : "Sélectionne l’adresse ci-dessus pour la copier.";
+      const selection = window.getSelection();
+      selection.selectAllChildren(address);
+      feedback.textContent = localize('Adresse sélectionnée. Utilisez la commande Copier.', 'Address selected. Use the Copy command.');
     }
   });
 }
 
-// Slider-crank geometry. The fixed connecting-rod length sets the piston height.
-const motion = document.querySelector('[data-motion]');
-if (motion) {
-  const crank = document.querySelector('#crank');
-  const rod = document.querySelector('#rod');
-  const face = document.querySelector('#rod-face');
-  const pin = document.querySelector('#pin');
-  const piston = document.querySelector('#piston');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = !reduced.matches;
-  let frame = 0;
-  let angle = 0;
-  let lastTime;
-  function draw(time) {
-    if (lastTime !== undefined) angle += Math.min(time - lastTime, 64) * 0.0016;
-    lastTime = time;
-    const dx = 33 * Math.cos(angle);
-    const x = 188 + dx;
-    const y = 226 + 33 * Math.sin(angle);
-    const height = y - Math.sqrt(105 ** 2 - dx ** 2);
-    crank.setAttribute('x2', x);
-    crank.setAttribute('y2', y);
-    for (const part of [rod, face]) {
-      part.setAttribute('y1', height);
-      part.setAttribute('x2', x);
-      part.setAttribute('y2', y);
-    }
-    pin.setAttribute('cx', x);
-    pin.setAttribute('cy', y);
-    piston.setAttribute('transform', 'translate(0 '+height+')');
-    frame = requestAnimationFrame(draw);
+function crankRenderer(figure) {
+  const shaft = figure.querySelector('#shaft');
+  const rod = figure.querySelector('#linkage');
+  const piston = figure.querySelector('#piston');
+  const pin = figure.querySelector('#piston-mark');
+  const guide = figure.querySelector('#piston-guide');
+  const rodPin = figure.querySelector('#rod-mark');
+  const rodGuide = figure.querySelector('#rod-guide');
+  return degrees => {
+    const radians = degrees * Math.PI / 180;
+    const dx = 43 * Math.cos(radians);
+    const dy = Math.sqrt(134 ** 2 - dx ** 2);
+    const y = 281 + 43 * Math.sin(radians) - dy;
+    const tilt = -Math.atan2(dx, dy) * 180 / Math.PI;
+    shaft.setAttribute('transform', 'rotate(' + degrees + ')');
+    rod.setAttribute('transform', 'translate(278 ' + y + ') rotate(' + tilt + ')');
+    piston.setAttribute('transform', 'translate(278 ' + y + ')');
+    pin.setAttribute('cy', y + 6);
+    guide.setAttribute('d', 'M244 ' + (y + 6) + 'H150L114 111H24');
+    const bx = 278 + dx * .55;
+    const by = y + dy * .55;
+    rodPin.setAttribute('cx', bx);
+    rodPin.setAttribute('cy', by);
+    rodGuide.setAttribute('d', 'M' + bx + ' ' + by + 'L405 130H521');
+  };
+}
+
+function liftRenderer(figure) {
+  const trolley = figure.querySelector('.trolley');
+  const rope = figure.querySelector('.rope');
+  const reel = figure.querySelector('.reel');
+  const views = figure.querySelectorAll('[data-view]');
+  for (const view of views) {
+    view.addEventListener('click', () => {
+      figure.classList.toggle('schematic', view.dataset.view === 'kinematic');
+      for (const other of views) other.setAttribute('aria-pressed', String(other === view));
+    });
   }
-  function updateMotion() {
+  return percent => {
+    // All three motions use a single displacement in the rail's local coordinates.
+    const travel = 530 * percent / 100;
+    trolley.setAttribute('transform', 'translate(' + travel + ' 0)');
+    rope.setAttribute('d', 'M' + travel + ' -19H581');
+    reel.setAttribute('transform', 'rotate(' + (travel / 19 * 180 / Math.PI) + ')');
+  };
+}
+
+function setupAnimation(figure) {
+  const controls = figure.querySelector('.controls');
+  const play = figure.querySelector('[data-player]');
+  const slider = figure.querySelector('input');
+  const readout = figure.querySelector('.readout');
+  const lift = figure.dataset.mechanism === 'lift';
+  const render = lift ? liftRenderer(figure) : crankRenderer(figure);
+  let running = !reducedMotion.matches;
+  let visible = false;
+  let lastTime;
+  let frame;
+  let fraction = slider.value / slider.max;
+  let phase = lift ? Math.acos(1 - 2 * fraction) : fraction * Math.PI * 2;
+
+  function paint() {
+    const value = fraction * slider.max;
+    slider.value = Math.round(value);
+    slider.style.setProperty('--progress', (fraction * 100) + '%');
+    const display = slider.value + (lift ? '%' : '°');
+    readout.textContent = display;
+    slider.setAttribute('aria-valuetext', display);
+    render(value);
+  }
+  function tick(time) {
+    const delta = lastTime === undefined ? 0 : Math.min(time - lastTime, 60);
+    lastTime = time;
+    phase = (phase + delta * 2 * Math.PI / (lift ? 14500 : 5500)) % (Math.PI * 2);
+    fraction = lift ? (1 - Math.cos(phase)) / 2 : phase / (Math.PI * 2);
+    paint();
+    frame = requestAnimationFrame(tick);
+  }
+  function update() {
     cancelAnimationFrame(frame);
     lastTime = undefined;
-    if (playing && !document.hidden) frame = requestAnimationFrame(draw);
-    motion.querySelector('[lang=fr]').textContent = playing ? 'Pause' : 'Animer';
-    motion.querySelector('[lang=en]').textContent = playing ? 'Pause' : 'Animate';
+    play.classList.toggle('playing', running);
+    setPlayLabel(play);
+    if (running && visible && !document.hidden) frame = requestAnimationFrame(tick);
   }
-  motion.hidden = false;
-  motion.addEventListener('click', () => { playing = !playing; updateMotion(); });
-  reduced.addEventListener('change', () => { playing = !reduced.matches; updateMotion(); });
-  document.addEventListener('visibilitychange', updateMotion);
-  updateMotion();
-}
-
-const liftControl = document.querySelector('.lift-control');
-if (liftControl) {
-  liftControl.hidden = false;
-  liftControl.addEventListener('click', () => {
-    const raised = liftControl.closest('figure').classList.toggle('is-raised');
-    liftControl.setAttribute('aria-pressed', String(raised));
+  play.addEventListener('click', () => { running = !running; update(); });
+  slider.addEventListener('input', () => {
+    running = false;
+    fraction = slider.value / slider.max;
+    phase = lift ? Math.acos(1 - 2 * fraction) : fraction * Math.PI * 2;
+    paint();
+    update();
   });
+  document.addEventListener('visibilitychange', update);
+  reducedMotion.addEventListener('change', () => { running = !reducedMotion.matches; update(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(figure);
+  } else {
+    visible = true;
+  }
+  controls.hidden = false;
+  paint();
+  update();
 }
+document.querySelectorAll('[data-mechanism]').forEach(setupAnimation);
